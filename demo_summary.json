@@ -1,0 +1,12 @@
+{
+  "prediction_date": "2024-04-30",
+  "total_records": 18,
+  "honest_usable_records": 15,
+  "excluded_not_yet_disclosed": 3,
+  "silent_revision_flags": 4,
+  "revision_date_unknown_flags": 2,
+  "values_changed_vs_database": 6,
+  "surprise_sign_flips": 5,
+  "mean_value_honest": 99.06066666666668,
+  "mean_value_leaky": 97.75833333333334
+}

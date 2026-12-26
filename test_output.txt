@@ -1,0 +1,51 @@
+$ python3 main.py --self-test
+Self-test passed: all classification, summary and demo checks OK.
+
+$ python3 main.py --date 2024-04-30 --json demo_summary.json
+========================================================================
+Point-in-Time Financial Statement Checker
+Prediction date : 2024-04-30
+Data source     : example_data_synthetic.csv (SYNTHETIC, fictional companies)
+========================================================================
+
+Per-record check (honest value = what was knowable that day):
+------------------------------------------------------------------------
+Company    Period end  Disclosed       First  Database    Honest  Flags
+SYN001     2023-12-31  2024-03-20     102.40    102.40    102.40  OK
+SYN002     2023-12-31  2024-03-28      86.10     86.10     86.10  OK
+SYN003     2023-12-31  2024-04-12      54.00     91.50     54.00  SILENT_REVISION
+SYN004     2023-12-31  2024-04-18     120.75    118.20    120.75  SILENT_REVISION
+SYN005     2023-12-31  2024-05-14      77.30     77.30        --  NOT_YET_DISCLOSED
+SYN006     2023-12-31  2024-05-21      64.90     59.10        --  NOT_YET_DISCLOSED
+SYN007     2023-12-31  2024-03-15     143.00    143.00    143.00  OK
+SYN008     2023-12-31  2024-04-25      38.60     44.25     38.60  REVISION_DATE_UNKNOWN
+SYN009     2022-12-31  2023-03-22      95.00     88.40     88.40  REVISED_BEFORE_PREDICTION_OK
+SYN010     2022-12-31  2023-04-08      71.20     71.20     71.20  OK
+SYN011     2023-12-31  2024-04-29      58.35     58.35     58.35  OK
+SYN012     2023-12-31  2024-04-02     210.00    196.80    210.00  SILENT_REVISION
+SYN013     2023-12-31  2024-03-30      47.90     63.40     47.90  SILENT_REVISION
+SYN014     2023-12-31  2024-05-06      99.99     99.99        --  NOT_YET_DISCLOSED
+SYN015     2023-12-31  2024-04-15     132.60    132.60    132.60  OK
+SYN016     2022-12-31  2023-03-18      84.00     90.75     90.75  REVISED_BEFORE_PREDICTION_OK
+SYN017     2023-12-31  2024-04-22      66.66     61.11     66.66  REVISION_DATE_UNKNOWN
+SYN018     2023-12-31  2024-03-25     175.20    175.20    175.20  OK
+------------------------------------------------------------------------
+
+Honest (point-in-time) vs leaky (naive database pull):
+  Total records                 : 18
+  Usable honestly on that date  : 15
+  Excluded, not yet disclosed   : 3
+  Silent-revision leak flags    : 4
+  Revision date unknown flags   : 2
+  Values differing from database: 6
+  Earnings-surprise sign flips  : 5
+  Mean value, honest dataset    : 99.06
+  Mean value, leaky dataset     : 97.76
+
+Reading this: any NOT_YET_DISCLOSED or SILENT_REVISION record means a
+model trained on today's database values would partly be learning from
+information that did not exist on the prediction date. Backtest
+performance built on such data is not evidence the model would have
+worked in real time. This tool makes no investment recommendation.
+
+Summary JSON written to demo_summary.json
